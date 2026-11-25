@@ -4,8 +4,8 @@ Substituam os campos entre colchetes. Preservem os títulos, os nomes dos perfis
 
 ## Identificação e ambiente
 
-- Integrantes: [nomes completos da dupla ou trio]
-- artifactId: [valor no pom.xml]
+- Integrantes: Rafael Magno Freitas Nunes, Mateus Freitas de Oliveira
+- artifactId: RafaelNunes-MateusOliveira
 - Java: [versão]
 - Maven: [versão]
 - Sistema operacional: [nome e versão]
