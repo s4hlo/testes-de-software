@@ -1,0 +1,85 @@
+# Critérios de teste — academico
+
+> Orientação: As linhas preenchidas usam um pedido fictício e servem para testar a montagem dos prompts. Substituam todas essas linhas pela análise da funcionalidade deste arquivo antes de preparar o plano oficial. Acrescentem uma linha por classe, fronteira, regra ou obrigação de cobertura. Se um critério não se aplicar, substituam sua tabela por uma justificativa breve.
+
+> Orientação: Registrem somente os critérios e seus resultados de análise. A LLM escolhe os valores de entrada para cada caso, determina o resultado esperado e escreve os testes JUnit.
+
+### Análise caixa-preta do grupo
+
+> Orientação: Usem a especificação como fonte. Considerem notas, frequência, arredondamento e as regras de classificação da situação acadêmica.
+
+#### Classes de equivalência
+
+> Orientação: Informem o parâmetro ou regra, deem um nome à classe e descrevam a faixa ou propriedade que inclui seus membros. Registrem classes válidas e inválidas quando previstas.
+
+| Parâmetro ou regra | Classe de equivalência | Domínio ou condição |
+|---|---|---|
+| `nota1`, `nota2`, `nota3` (cada uma) | Nota válida | Valor finito em [0, 10] |
+| `nota1`, `nota2`, `nota3` (cada uma) | Nota nula (inválida) | `null`, gera `NullPointerException` |
+| `nota1`, `nota2`, `nota3` (cada uma) | Nota negativa (inválida) | Valor finito menor que 0, gera `IllegalArgumentException` |
+| `nota1`, `nota2`, `nota3` (cada uma) | Nota acima de 10 (inválida) | Valor finito maior que 10, gera `IllegalArgumentException` |
+| `nota1`, `nota2`, `nota3` (cada uma) | Nota não finita (inválida) | `NaN`, infinito positivo ou infinito negativo, gera `IllegalArgumentException` |
+| `frequencia` | Frequência insuficiente (válida) | Inteiros de 0 a 74 |
+| `frequencia` | Frequência suficiente (válida) | Inteiros de 75 a 100 |
+| `frequencia` | Frequência nula (inválida) | `null`, gera `NullPointerException` |
+| `frequencia` | Frequência negativa (inválida) | Inteiros menores que 0, gera `IllegalArgumentException` |
+| `frequencia` | Frequência acima de 100 (inválida) | Inteiros maiores que 100, gera `IllegalArgumentException` |
+| Arredondamento de cada nota | Arredonda para baixo | Segunda casa decimal menor que 5; a nota mantém a primeira casa |
+| Arredondamento de cada nota | Arredonda para cima | Segunda casa decimal de pelo menos 5; a primeira casa sobe (`HALF_UP`) |
+| Média arredondada | Média baixa | Menor que 3 |
+| Média arredondada | Média intermediária inferior | De 3 até abaixo de 5 |
+| Média arredondada | Média intermediária superior | De 5 até abaixo de 7 |
+| Média arredondada | Média alta | De 7 a 10 |
+| Menor nota arredondada | Alguma nota baixa | Pelo menos uma nota arredondada menor que 3 |
+| Menor nota arredondada | Todas as notas suficientes | As três notas arredondadas são pelo menos 3 |
+
+#### Valores-limite
+
+> Orientação: Indiquem o valor onde muda a validade ou o comportamento e descrevam as classes que ele separa. Esclareçam a qual classe pertence o próprio limite.
+
+| Parâmetro ou regra | Valor-limite | Classes separadas e inclusão do limite |
+|---|---|---|
+| Cada nota | 0 | Abaixo de 0 é inválido. O limite 0 é válido. |
+| Cada nota | 10 | Acima de 10 é inválido, mesmo que o valor arredondado fosse 10,0. O limite 10 é válido. |
+| `frequencia` | 0 | Abaixo de 0 é inválido. O limite 0 é válido e insuficiente. |
+| `frequencia` | 74 / 75 | 74 pertence à frequência insuficiente. 75 pertence à frequência suficiente. |
+| `frequencia` | 100 | Acima de 100 é inválido. O limite 100 é válido e suficiente. |
+| Média arredondada | 3,0 | Abaixo de 3,0 é média baixa. 3,0 pertence à faixa de pelo menos 3. Uma média bruta que arredonda para 3,0 também pertence a essa faixa. |
+| Média arredondada | 5,0 | Abaixo de 5,0 não permite `APRN`. 5,0 pertence à faixa de 5 até abaixo de 7. |
+| Média arredondada | 7,0 | Abaixo de 7,0 não é `APR`. 7,0 pertence à média alta. Uma média bruta que arredonda para 7,0 também pertence a essa faixa. |
+| Menor nota arredondada | 3,0 | Abaixo de 3,0 impede `APRN`. 3,0 é suficiente. Uma nota que arredonda para 3,0 (por exemplo, com segunda casa 5) também é suficiente. |
+| Arredondamento de nota | Segunda casa 4 / 5 | Segunda casa 4 arredonda para baixo. Segunda casa 5 arredonda para cima. |
+
+#### Tabela de decisão
+
+> Orientação: Uma linha descreve uma combinação geral de condições e a ação que a especificação prevê. Usem estados ou categorias, como condição satisfeita, condição insatisfeita ou indiferente, quando couber.
+
+| Regra | Combinação de condições | Ação prevista na especificação |
+|---|---|---|
+| E1 | Exatamente um argumento nulo; os demais válidos | Lançar `NullPointerException` |
+| E2 | Exatamente um argumento fora do domínio (nota não finita, nota fora de [0, 10] ou frequência fora de [0, 100]); os demais válidos | Lançar `IllegalArgumentException` |
+| R1 | Frequência menor que 75; média menor que 3; menor nota indiferente | `REMF` |
+| R2 | Frequência menor que 75; média de pelo menos 3; menor nota indiferente | `REPF` |
+| R3 | Frequência de pelo menos 75; média menor que 3; menor nota indiferente | `REP` |
+| R4 | Frequência de pelo menos 75; média de pelo menos 7; menor nota indiferente | `APR` |
+| R5 | Frequência de pelo menos 75; média de 5 até abaixo de 7; todas as notas de pelo menos 3 | `APRN` |
+| R6 | Frequência de pelo menos 75; média de 5 até abaixo de 7; alguma nota menor que 3 | `REC` |
+| R7 | Frequência de pelo menos 75; média de 3 até abaixo de 5; menor nota indiferente | `REC` |
+
+### Análise caixa-branca do grupo
+
+> Orientação: Usem o código de produção. Na primeira coluna, indiquem o método e o trecho ou a decisão. Na segunda, descrevam em linguagem natural como a decisão, condição ou caminho funciona. Na terceira, indiquem quais resultados de decisão, ramos ou caminhos a suíte deve exercitar. Se houver curto-circuito, indiquem quando uma condição posterior chega a ser avaliada.
+
+| Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
+|---|---|---|
+| `consolidarParcialmente`, frequência nula | `Objects.requireNonNull(frequencia)` é a primeira verificação, antes de qualquer nota. | Exercitar frequência nula e não nula. |
+| `consolidarParcialmente`, faixa da frequência | `frequencia < 0 \|\| frequencia > 100`. Por curto-circuito, o limite superior só é avaliado quando a frequência não é negativa. | Exercitar verdadeiro por frequência negativa, verdadeiro por frequência acima de 100 e falso. |
+| `arredondarNota`, nota nula | `Objects.requireNonNull(nota)`. O método é chamado para `nota1`, `nota2` e `nota3`, nessa ordem, então a validação de uma nota só ocorre se as anteriores forem válidas. | Exercitar nota nula em cada uma das três chamadas e nota não nula. |
+| `arredondarNota`, domínio da nota | `!Float.isFinite(nota) \|\| nota < 0 \|\| nota > 10`. Por curto-circuito, `nota < 0` só é avaliada para notas finitas, e `nota > 10` só para notas finitas e não negativas. | Exercitar verdadeiro por nota não finita, verdadeiro por nota negativa, verdadeiro por nota acima de 10 e falso; exercitar o resultado verdadeiro em cada uma das três notas. |
+| `arredondarNota`, arredondamento | Converte a nota com `Float.toString` para `BigDecimal` e aplica `setScale(1, HALF_UP)`. | Exercitar notas que arredondam para cima e para baixo. |
+| `consolidarParcialmente`, cálculo da média | Soma as três notas arredondadas e divide por 3 com uma casa e `HALF_UP`. | Exercitar uma soma cuja divisão arredonda para cima e outra que arredonda para baixo. |
+| `consolidarParcialmente`, média baixa | `media < 3`; quando verdadeira, o operador ternário `frequencia < 75` escolhe entre `REMF` e `REP`. | Exercitar a decisão verdadeira com os dois resultados do ternário e a decisão falsa. |
+| `consolidarParcialmente`, reprovação por faltas | `frequencia < 75`, alcançada só com média de pelo menos 3. | Exercitar verdadeiro e falso. |
+| `consolidarParcialmente`, aprovação por média | `media >= 7`, alcançada só com média de pelo menos 3 e frequência de pelo menos 75. | Exercitar verdadeiro e falso. |
+| `consolidarParcialmente`, aprovação por notas | Calcula a menor nota arredondada e avalia `media >= 5 && menorNota >= 3`. Por curto-circuito, a menor nota só é comparada quando a média é pelo menos 5. | Exercitar verdadeiro, falso por média menor que 5 e falso por média de pelo menos 5 com menor nota abaixo de 3. |
+| `consolidarParcialmente`, recuperação | Retorno final `REC` quando nenhuma decisão anterior retorna. | Exercitar o caminho até o retorno final. |

@@ -1,0 +1,58 @@
+{
+  "criado_em_utc": "2026-12-01T23:32:19.882364+00:00",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "parametros": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low",
+    "stream": false
+  },
+  "script_sha256": "0b3e7ba0c40624b19cceb3ebc85842ef7c222b11a387526d228436076445d50e",
+  "ordem": [
+    "aluguel-completa",
+    "aluguel-sem-codigo",
+    "aluguel-sem-especificacao",
+    "aluguel-sem-analise",
+    "poquer-completa",
+    "poquer-sem-codigo",
+    "poquer-sem-especificacao",
+    "poquer-sem-analise",
+    "academico-completa",
+    "academico-sem-codigo",
+    "academico-sem-especificacao",
+    "academico-sem-analise"
+  ],
+  "prompts_sha256": {
+    "aluguel-completa": "92151e83e078ad027a8ac7d602334d8ffa600c1d322a5b72e93eecbb6f2632bb",
+    "aluguel-sem-codigo": "d55754cced4627506bb13e11e6fea2f06f1924439eb4bf0a9ba9884f0c7e53fa",
+    "aluguel-sem-especificacao": "d75380e9f0530e24c9ed5aa1e31ac5a90b4e9e82fe1265f37e237039f253ee56",
+    "aluguel-sem-analise": "575e39df2a6419058c4bdae2f16890b61fcc41deafa205242ac7cdee4ac91da5",
+    "poquer-completa": "24a626e0f50f9c8c6d49c5cd5f66d3f84a4915e10f1bc2823ba60841b67a8c34",
+    "poquer-sem-codigo": "2f5fd1394d4d45686cd107754f1647bf935dfb2f2a92d5e8747ed80d5b37e433",
+    "poquer-sem-especificacao": "f88b3eefa4f452b8c61e5825f3ec2799105571aa844a12d1f51d68f8fc7a4e90",
+    "poquer-sem-analise": "120976158ff869fc9c649906ce7a55924715ea5619d5a6d218c0770f17bbdc25",
+    "academico-completa": "ca481d7c934018c1a540aa3bbcb96b84761c1f0e404d2913b01da24fe4ba6b30",
+    "academico-sem-codigo": "489deeb64d7f2a8b0c9bec3e67e1f27c37e61e9f18080acd202553109adaf268",
+    "academico-sem-especificacao": "cbea2b6a39ff9b7c8a7315daf2f3ae28d62c23eb91c3c7b56f284ab8998d83b9",
+    "academico-sem-analise": "84f59a5f289b90a6a0993872a1c24f154e3586c5a5612c33116d0b13bf63162a"
+  },
+  "fontes_sha256": {
+    "docs/aluguel/prompt-ablação-template.md": "b9fee1736cd8bdcbe3e577cda117ff64793309526eb2390da1da9ff05a2ad537",
+    "analises/aluguel.md": "b22f0a5a9304cadcb5f26f15820f2c42a4bb6c86bd10bf7990e64b6aa061529e",
+    "src/main/java/br/com/aluguelcarros/CalculadoraCustoLocacao.java": "0cf9ed5601b5b65f3e4628fca4ea866669de19a2ec5562bf67c360069378ae70",
+    "src/main/java/br/com/aluguelcarros/CategoriaVeiculo.java": "797c5bdcecf1a8168e7a992c50e5b3479509b355497f0d2e16beb296c76e49bd",
+    "src/main/java/br/com/aluguelcarros/NivelCliente.java": "33a9e096da23282ce3cbaa0ce99888a9e431b84e4cc1398cdc36d56c85c15b67",
+    "src/main/java/br/com/aluguelcarros/TipoSeguro.java": "56b073842452f87447a866e063a4a2954487e5d612604a1122323ce43ab0a157",
+    "docs/poquer/prompt-ablação-template.md": "0aa791be095267e1ada26c9699ca7cedcdf297da3fa9f1df48cfb59d31c06fbc",
+    "analises/poquer.md": "b46a42288b7dc3d885d6785a0f70640fdd971c99cb5f12f36f826a767a4fd2cf",
+    "src/main/java/br/com/poquer/ClassificacaoMao.java": "6694406c24c6fca524f899b3d75419f0b8b713d442955edd81c8617eeff13154",
+    "src/main/java/br/com/poquer/Mao.java": "20948c42da942ae7a9c7e07fc62a90ddd02687d5e13e47fb728f90ab01bff1ff",
+    "src/main/java/br/com/poquer/Naipe.java": "ecf2cb02ef78eab67ccb44a249a992765c2bc9116f689d0b0b6259fecc23e32d",
+    "src/main/java/br/com/poquer/ValorCarta.java": "4395822100a3c7d53fa4958ef074aff2cdd38e3fac95213c18d66f958dc43651",
+    "docs/academico/prompt-ablação-template.md": "f62382c6c4a7a69e713ebdd63aa10ae4970c30445d8eff27fd661a64f016323b",
+    "analises/academico.md": "57371e99e98676d59efb7c30180a0d6094ed5bb3fd91618818f05435054b0f0c",
+    "src/main/java/br/com/academico/ConsolidacaoParcial.java": "f13d542cfa13f843e2c00b59cd13dd1e72068ac9f6a513dbf9944a67070c6154",
+    "src/main/java/br/com/academico/SituacaoAcademica.java": "428ec9a5a64d8a4206c762a2da6f38bc656c865e17cf5495ae99db8fb6ab26ac"
+  }
+}
