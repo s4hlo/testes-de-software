@@ -1,0 +1,5 @@
+{
+  "aluguel-completa": "truncada",
+  "aluguel-sem-codigo": "truncada",
+  "aluguel-sem-especificacao": "erro_http"
+}

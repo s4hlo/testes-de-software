@@ -1,0 +1,45 @@
+{
+  "perfil": "aluguel-sem-codigo",
+  "tentativa": 1,
+  "inicio_utc": "2026-12-01T23:32:42.109487+00:00",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "requisicao_sha256": "5c1e31114f77d6995777f88348c40683d0ead73966ac6c193256aeae35908ae6",
+  "cabecalhos_requisicao": {
+    "Content-Type": "application/json",
+    "User-Agent": "analise-empirica-testes-llms/1.0"
+  },
+  "evidencia": "aluguel-sem-codigo/tentativas/001",
+  "http": 200,
+  "cabecalhos": {
+    "date": "Tue, 01 Dec 2026 23:33:31 GMT",
+    "content-type": "application/json",
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "998",
+    "x-ratelimit-remaining-tokens": "1647",
+    "x-ratelimit-reset-requests": "2m52.8s",
+    "x-ratelimit-reset-tokens": "47.647s",
+    "x-request-id": "req_01m8sz9ajkea0rcmzqbw3q85c7"
+  },
+  "credencial_omitida": false,
+  "resposta_sha256": "8189905e447ccdca0e60738e255fce6619ded30fd855dd90b58aac960ad06ff7",
+  "id_resposta": "chatcmpl-1954bf47-3e5d-4dbf-b507-aee433ab8aba",
+  "modelo_retornado": "openai/gpt-oss-120b",
+  "system_fingerprint": "fp_87b3c396db",
+  "uso": {
+    "queue_time": 0.245491639,
+    "prompt_tokens": 3628,
+    "prompt_time": 0.205517827,
+    "completion_tokens": 4096,
+    "completion_time": 8.507478558,
+    "total_tokens": 7724,
+    "total_time": 8.712996385,
+    "completion_tokens_details": {
+      "reasoning_tokens": 276
+    }
+  },
+  "motivo_termino": "length",
+  "estado": "truncada",
+  "fim_utc": "2026-12-01T23:33:31.260598+00:00",
+  "duracao_s": 49.141
+}
