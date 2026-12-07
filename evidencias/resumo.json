@@ -1,5 +1,14 @@
 {
   "aluguel-completa": "truncada",
   "aluguel-sem-codigo": "truncada",
-  "aluguel-sem-especificacao": "erro_http"
+  "aluguel-sem-especificacao": "truncada",
+  "aluguel-sem-analise": "ok",
+  "poquer-completa": "ok",
+  "poquer-sem-codigo": "ok",
+  "poquer-sem-especificacao": "ok",
+  "poquer-sem-analise": "ok",
+  "academico-completa": "ok",
+  "academico-sem-codigo": "ok",
+  "academico-sem-especificacao": "ok",
+  "academico-sem-analise": "ok"
 }
