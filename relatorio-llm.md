@@ -100,6 +100,43 @@ Calculem Completa menos cada ablação a partir das frações e arredondem apena
 | academico | Completa − Sem especificação | 0,00 | 0,00 | 0,00 | Não se aplica |
 | academico | Completa − Sem análise | 0,00 | -4,55 | +25,93 | Não se aplica |
 
+## Resumo por funcionalidade
+
+As tabelas abaixo reorganizam os dados de [Métricas por perfil](#métricas-por-perfil) por funcionalidade, com a mutação em percentual. Em todas as 12 suítes os testes executados passaram (0 falhas e 0 erros no Surefire); as exclusões são os testes removidos antes da execução por erro de oráculo da LLM ou por truncamento.
+
+### aluguel
+
+| Suíte | Testes | Exclusões | Linhas | Ramos | Mutantes mortos |
+|---|---|---|---|---|---|
+| completa | 28 | 3 | 52/54 | 46/48 | 34/40 (85,0%) |
+| sem-codigo | 30 | 2 | **54/54** | **48/48** | **36/40 (90,0%)** |
+| sem-especificacao | 23 | 7 | 49/54 | 40/48 | 31/40 (77,5%) |
+| sem-analise | 22 | 3 | 53/54 | 42/48 | 32/40 (80,0%) |
+
+`sem-codigo` obteve o melhor resultado porque a resposta de `completa` foi truncada no limite de `4096` tokens. `sem-especificacao` foi a pior condição, com o maior número de exclusões por erro nas faixas de desconto e de quilometragem.
+
+### poquer
+
+| Suíte | Testes | Exclusões | Linhas | Ramos | Mutantes mortos |
+|---|---|---|---|---|---|
+| completa | 22 | 3 | 45/45 | **46/46** | **36/36 (100,0%)** |
+| sem-codigo | 24 | 1 | 45/45 | 45/46 | 35/36 (97,2%) |
+| sem-especificacao | 20 | 2 | 45/45 | **46/46** | **36/36 (100,0%)** |
+| sem-analise | 14 | 1 | 45/45 | 45/46 | 35/36 (97,2%) |
+
+Todas as condições ficaram próximas do máximo; a diferença entre elas é de no máximo 1 ramo e 1 mutante.
+
+### academico
+
+| Suíte | Testes | Exclusões | Linhas | Ramos | Mutantes mortos |
+|---|---|---|---|---|---|
+| completa | 25 | **0** | 22/23 | 21/22 | **25/27 (92,6%)** |
+| sem-codigo | 26 | 1 | 22/23 | 21/22 | **25/27 (92,6%)** |
+| sem-especificacao | 20 | 1 | 22/23 | 21/22 | **25/27 (92,6%)** |
+| sem-analise | 24 | 1 | 22/23 | **22/22** | 18/27 (66,7%) |
+
+`completa` foi a única das 12 suítes sem nenhuma exclusão. Sem a análise do grupo, a mutação caiu `25,93 pp`, com 9 mutantes sobreviventes por falta de valores nas fronteiras.
+
 ## Discussão
 
 - aluguel:
